@@ -2,8 +2,6 @@
 
 An AI-powered learning resource discovery and roadmap-generation application. The project uses a modular multi-agent workflow built with **LlamaIndex**, **Groq**, and **Streamlit** to turn a learner's goal into a structured learning journey supported by resources discovered across multiple platforms.
 
-> This repository is a prototype. Review generated resources before relying on them, and add production-grade authentication, authorization, monitoring, and data protection before public deployment.
-
 ## Features
 
 - **Learner accounts:** registration and sign-in through the Streamlit interface.
