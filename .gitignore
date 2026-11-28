@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.streamlit/secrets.toml
+data/*.sqlite3
+logs/*.log
+outputs/*
+!outputs/.gitkeep
+!logs/.gitkeep
+!data/.gitkeep
