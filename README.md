@@ -66,10 +66,10 @@ Configure credentials in Colab Secrets, environment variables, or Streamlit secr
 
 ### Required keys (missing keys stop startup)
 
-| Key | When it is required | What happens if it is missing |
-|---|---|---|
-| `GROQ_API_KEY` | Required when `LLM_PROVIDER=groq` (the Colab notebook configures Groq) | The notebook raises an error and the Groq LLM cannot be initialized. |
-| `NGROK_AUTH_TOKEN` | Required by the supplied Colab notebook to create its public Streamlit URL | The notebook raises an error before starting the public tunnel. It is not required when running locally without ngrok. |
+| Key 
+|---
+| `GROQ_API_KEY`  Required when `LLM_PROVIDER=groq` (the Colab notebook configures Groq)
+| `NGROK_AUTH_TOKEN`  Required by the supplied Colab notebook to create its public Streamlit URL
 
 The supplied Colab notebook sets `LLM_PROVIDER` to `groq`. It also sets a default `GROQ_MODEL`. To select a different Groq-hosted model, set `GROQ_MODEL` in the notebook's environment-configuration cell before Streamlit starts. For example:
 
@@ -82,15 +82,14 @@ os.environ["GROQ_MODEL"] = "openai/gpt-oss-120b"
 
 ### Optional search keys (recommended for broader / better resource discovery)
 
-| Key | Search source | Effect when configured | If missing |
-|---|---|---|---|
-| `TAVILY_API_KEY` | Tavily web search | Adds web search results to resource discovery. | Tavily search is unavailable; other configured providers can still be used. |
-| `YOUTUBE_API_KEY` | YouTube Data API v3 | Enables YouTube video search. | YouTube search is unavailable. |
-| `GITHUB_TOKEN` | GitHub REST API | Authenticated requests provide higher API rate limits and more reliable GitHub discovery. | Public GitHub search may still work, but unauthenticated rate limits are lower. |
-| `HF_TOKEN` | Hugging Face | Supports authenticated Hugging Face access where required by the integration. | Public Hugging Face discovery may still work; gated/private resources or authenticated access may not. |
+| Key | Search source 
+|---|---
+| `TAVILY_API_KEY` | Tavily web search
+| `YOUTUBE_API_KEY` | YouTube Data API v3 
+| `GITHUB_TOKEN` | GitHub REST API 
+| `HF_TOKEN` | Hugging Face 
 
-For the broadest resource discovery, configure all four optional search keys. These search keys are not required to initialize the default Groq LLM. If an optional provider key is missing, that provider may be skipped or have reduced access; it should not be confused with the required Groq credential.
-
+For the broadest resource discovery, configure all four optional search keys. These search keys are not required to initialize the default Groq LLM. If an optional provider key is missing, that provider may be skipped or have reduced access.
 ### Where to configure the keys
 
 **Google Colab:** In the Colab Secrets panel (key icon), create each secret using the exact name shown above and enable notebook access for it. The notebook loads these values into the backend process environment before launching Streamlit.
