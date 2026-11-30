@@ -13,7 +13,7 @@ An AI-powered learning resource discovery and roadmap-generation application. Th
 - **Resource evaluation and ranking:** resources are assessed and ranked before being included in a roadmap.
 - **Exports:** roadmap JSON and resource CSV outputs.
 - **Google Colab support:** run the Streamlit application from Colab, with persistent learner data stored in Google Drive.
-- **Backend-only credentials:** API keys are read from environment variables / Streamlit secrets; do not place credentials in source code or commit them.
+- **Backend-only credentials:** API keys are read from environment variables / Streamlit secrets.
 
 ## Architecture
 
