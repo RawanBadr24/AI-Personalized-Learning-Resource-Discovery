@@ -112,7 +112,6 @@ The repository includes `Personalized_Learning_Colab.ipynb`, which installs depe
 
 **Data persistence:** The notebook mounts Google Drive and links the project's `data/` directory to `MyDrive/PersonalizedLearningData`. SQLite learner accounts, profiles, history, roadmaps, and progress are therefore stored in Drive and can persist across Colab runtime resets. The running Streamlit process, logs, and generated exports are in temporary Colab storage unless you separately download or save them.
 
-**Important:** The ngrok URL is temporary and changes when a new tunnel is created. The Colab runtime is not permanent hosting. Do not share the public URL beyond the intended audience.
 
 ## Learner data and privacy
 
