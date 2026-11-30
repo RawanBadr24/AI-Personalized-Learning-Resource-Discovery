@@ -60,65 +60,61 @@ SQLite stores learner accounts, profiles, interaction history, roadmaps, and sta
 └── README.md
 ```
 
-## Setup: run locally on Windows
-
-1. Install Python 3.10 or later and Git.
-2. Clone this repository:
-
-   ```bash
-   git clone https://github.com/RawanBadr24/AI-Personalized-Learning-Resource-Discovery.git
-   cd AI-Personalized-Learning-Resource-Discovery
-   ```
-
-3. Create and activate a virtual environment:
-
-   ```bat
-   py -m venv .venv
-   .venv\Scripts\activate
-   ```
-
-4. Install dependencies:
-
-   ```bat
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-
-5. Configure credentials using environment variables or Streamlit secrets (see below).
-6. Start the application:
-
-   ```bat
-   streamlit run streamlit_app.py
-   ```
-
 ## API keys and secrets
 
-The application needs credentials for the services you want to use. Configure them in the execution environment, not in Python source files.
+Configure credentials in Colab Secrets, environment variables, or Streamlit secrets. Never put real API keys in source code or commit them to GitHub.
 
-| Environment variable / secret | Purpose |
-|---|---|
-| `GROQ_API_KEY` | Groq LLM provider (default) |
-| `TAVILY_API_KEY` | Tavily web search |
-| `YOUTUBE_API_KEY` | YouTube Data API v3 search |
-| `GITHUB_TOKEN` | Optional GitHub API token; helps with API rate limits |
-| `HF_TOKEN` | Hugging Face access where required by the selected integration |
-| `NGROK_AUTH_TOKEN` | Only needed to expose the Colab-hosted app through ngrok |
+### Required keys (missing keys stop startup)
 
-### Google Colab Secrets
+| Key | When it is required | What happens if it is missing |
+|---|---|---|
+| `GROQ_API_KEY` | Required when `LLM_PROVIDER=groq` (the Colab notebook configures Groq) | The notebook raises an error and the Groq LLM cannot be initialized. |
+| `NGROK_AUTH_TOKEN` | Required by the supplied Colab notebook to create its public Streamlit URL | The notebook raises an error before starting the public tunnel. It is not required when running locally without ngrok. |
 
-1. Open the notebook `Personalized_Learning_Colab.ipynb` in Google Colab.
-2. In the Colab **Secrets** panel (key icon), create the required secrets using the exact names in the table above.
-3. Enable notebook access for each secret.
-4. Run the notebook cells in order. The notebook should load secrets into the backend process environment before starting Streamlit.
-5. Use `NGROK_AUTH_TOKEN` only for the ngrok tunnel.
+The supplied Colab notebook sets `LLM_PROVIDER` to `groq`. It also sets a default `GROQ_MODEL`. To select a different Groq-hosted model, set `GROQ_MODEL` in the notebook's environment-configuration cell before Streamlit starts. For example:
 
-See [COLAB_SETUP.md](COLAB_SETUP.md) for the Colab workflow.
+```python
+os.environ["LLM_PROVIDER"] = "groq"
+os.environ["GROQ_MODEL"] = "openai/gpt-oss-120b"
+```
 
-### Local environment variables
+`openai/gpt-oss-120b` is a model identifier; in this configuration the model is accessed through Groq, so you need a Groq API key, not an OpenAI API key.
 
-Copy `.env.example` to `.env` and fill in your own values, or configure environment variables in your shell. The `.env` file is ignored by Git and must never be committed.
+### Optional search keys (recommended for broader / better resource discovery)
 
-For Streamlit secrets, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add your credentials. The real `secrets.toml` file must never be committed.
+| Key | Search source | Effect when configured | If missing |
+|---|---|---|---|
+| `TAVILY_API_KEY` | Tavily web search | Adds web search results to resource discovery. | Tavily search is unavailable; other configured providers can still be used. |
+| `YOUTUBE_API_KEY` | YouTube Data API v3 | Enables YouTube video search. | YouTube search is unavailable. |
+| `GITHUB_TOKEN` | GitHub REST API | Authenticated requests provide higher API rate limits and more reliable GitHub discovery. | Public GitHub search may still work, but unauthenticated rate limits are lower. |
+| `HF_TOKEN` | Hugging Face | Supports authenticated Hugging Face access where required by the integration. | Public Hugging Face discovery may still work; gated/private resources or authenticated access may not. |
+
+For the broadest resource discovery, configure all four optional search keys. These search keys are not required to initialize the default Groq LLM. If an optional provider key is missing, that provider may be skipped or have reduced access; it should not be confused with the required Groq credential.
+
+### Where to configure the keys
+
+**Google Colab:** In the Colab Secrets panel (key icon), create each secret using the exact name shown above and enable notebook access for it. The notebook loads these values into the backend process environment before launching Streamlit.
+
+**Local Windows setup:** Copy `.env.example` to `.env` and add the credentials you need, or set environment variables in your shell. The `.env` file is ignored by Git and must never be committed.
+
+**Streamlit secrets:** Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add credentials if your local setup uses Streamlit secrets. Never commit the real `secrets.toml` file.
+
+## Run the repository on Google Colab
+
+The repository includes `Personalized_Learning_Colab.ipynb`, which installs dependencies, prepares persistent learner-data storage, creates an ngrok tunnel, and starts the Streamlit application.
+
+1. Open the notebook in Google Colab:
+   [Open the project notebook in Colab](https://colab.research.google.com/github/RawanBadr24/AI-Personalized-Learning-Resource-Discovery/blob/main/Personalized_Learning_Colab.ipynb)
+2. Upload the project ZIP when prompted. The notebook currently looks first for `personalized_learning_llamaindex_accounts_colab.zip`; if that exact file is not present, it accepts a single `.zip` file in Colab's `/content` directory. If multiple ZIP files are present, keep only the intended project ZIP there or update `zip_path` in the notebook.
+3. Run the notebook cells from top to bottom. It mounts Google Drive, extracts the project, and installs the packages listed in `requirements.txt`.
+4. In the Colab Secrets panel, add `GROQ_API_KEY` and `NGROK_AUTH_TOKEN`, then enable notebook access for both. Add `TAVILY_API_KEY`, `YOUTUBE_API_KEY`, `GITHUB_TOKEN`, and `HF_TOKEN` if you want those additional search integrations.
+5. In the notebook's environment-configuration cell, optionally set the Groq model. For example, use `os.environ["GROQ_MODEL"] = "openai/gpt-oss-120b"` to use GPT-OSS 120B through Groq. Run this cell before the Streamlit launch cell.
+6. Continue running the notebook. It creates an ngrok tunnel and starts Streamlit on port `8501`. Open the public URL printed by the notebook.
+7. Register a learner account and use the application. Keep the Colab runtime active while using the app. Download generated CSV/JSON exports before ending the runtime.
+
+**Data persistence:** The notebook mounts Google Drive and links the project's `data/` directory to `MyDrive/PersonalizedLearningData`. SQLite learner accounts, profiles, history, roadmaps, and progress are therefore stored in Drive and can persist across Colab runtime resets. The running Streamlit process, logs, and generated exports are in temporary Colab storage unless you separately download or save them.
+
+**Important:** The ngrok URL is temporary and changes when a new tunnel is created. The Colab runtime is not permanent hosting. Do not share the public URL beyond the intended audience.
 
 ## Learner data and privacy
 
