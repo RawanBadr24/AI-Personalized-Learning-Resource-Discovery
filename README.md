@@ -113,13 +113,6 @@ The repository includes `Personalized_Learning_Colab.ipynb`, which installs depe
 **Data persistence:** The notebook mounts Google Drive and links the project's `data/` directory to `MyDrive/PersonalizedLearningData`. SQLite learner accounts, profiles, history, roadmaps, and progress are therefore stored in Drive and can persist across Colab runtime resets. The running Streamlit process, logs, and generated exports are in temporary Colab storage unless you separately download or save them.
 
 
-## Learner data and privacy
-
-Learner records are stored in SQLite under the project's `data/` directory. The Colab notebook can mount Google Drive and persist this directory between runtime sessions. Do not commit SQLite database files, learner exports, logs, or generated outputs to a public repository. The included `.gitignore` is intended to exclude local secrets and runtime data; review it before every push.
-
-The current username/password implementation is suitable for a prototype or controlled demonstration, not a production identity system. A public deployment should add robust authentication, password reset, rate limiting, authorization, secure session handling, backups, and a privacy policy.
-
-
 ## License
 
 No license has been specified yet. Unless a license is added, standard copyright restrictions apply. Add a license file before inviting others to reuse or redistribute the project.
