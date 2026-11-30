@@ -94,7 +94,6 @@ For the broadest resource discovery, configure all four optional search keys. Th
 
 **Google Colab:** In the Colab Secrets panel (key icon), create each secret using the exact name shown above and enable notebook access for it. The notebook loads these values into the backend process environment before launching Streamlit.
 
-**Local Windows setup:** Copy `.env.example` to `.env` and add the credentials you need, or set environment variables in your shell. The `.env` file is ignored by Git and must never be committed.
 
 **Streamlit secrets:** Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add credentials if your local setup uses Streamlit secrets. Never commit the real `secrets.toml` file.
 
@@ -121,19 +120,6 @@ Learner records are stored in SQLite under the project's `data/` directory. The 
 
 The current username/password implementation is suitable for a prototype or controlled demonstration, not a production identity system. A public deployment should add robust authentication, password reset, rate limiting, authorization, secure session handling, backups, and a privacy policy.
 
-## Troubleshooting
-
-- **A search provider is marked Missing:** verify the exact secret/environment-variable name, confirm Colab notebook access is enabled, and restart Streamlit after loading secrets.
-- **No resources are returned:** inspect `logs/run.log` and the Streamlit diagnostic output to identify which provider failed. Check that the relevant API is enabled and its key is valid.
-- **The app does not open in Colab:** check the Streamlit log and confirm the ngrok tunnel is active and points to port `8501`.
-- **Learner data disappears after a Colab restart:** confirm that the notebook mounted Drive and linked the project's `data/` directory to the persistent Drive folder.
-
-## Limitations
-
-- Search metadata does not guarantee that a resource is accessible, accurate, or high quality. Verify resources before using them.
-- API quotas, provider availability, and model access depend on the accounts and plans associated with your keys.
-- Colab runtimes and ngrok URLs are temporary; this is not a permanent hosting solution.
-- The project has not been security-audited for production use.
 
 ## License
 
